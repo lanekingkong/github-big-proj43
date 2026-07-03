@@ -1,0 +1,85 @@
+# CodeForge - Default Configuration
+# This file is auto-generated. Override in .codeforge/config.yaml
+
+project:
+  name: codeforge
+  description: AI-powered software engineering platform
+  root: "."
+
+graph:
+  db_path: ".codeforge/graph.db"
+  max_file_size_mb: 5
+  exclude_patterns:
+    - "__pycache__"
+    - "*.pyc"
+    - ".git"
+    - ".venv"
+    - "venv"
+    - "node_modules"
+    - "dist"
+    - "build"
+    - ".eggs"
+
+compressor:
+  cache_enabled: true
+  cache_size: 500
+  default_content_type: auto
+  code:
+    strip_comments: true
+    strip_docstrings: true
+    strip_blank_lines: true
+    max_function_body_lines: 50
+  json:
+    max_array_items: 10
+    max_depth: 4
+    remove_null: true
+  prose:
+    max_sentences: 20
+    summary_enabled: true
+  log:
+    dedup_patterns: true
+    max_unique_messages: 20
+
+skills:
+  skills_dir: ".codeforge/skills"
+  pipeline_order:
+    - spec
+    - plan
+    - build
+    - test
+    - review
+    - ship
+  parallel_execution: true
+  timeout_per_skill_seconds: 300
+
+scanner:
+  enabled_rulesets:
+    - security
+    - style
+    - complexity
+    - file_size
+  ignore_patterns:
+    - "test_*.py"
+    - "*_test.py"
+    - "conftest.py"
+    - "setup.py"
+  max_complexity: 15
+  max_file_lines: 2000
+  max_line_length: 120
+
+deploy:
+  target_platforms:
+    - github
+  auto_version_bump: patch
+  pre_deploy_checks:
+    - readme_exists
+    - license_exists
+    - version_file
+    - changelog
+  artifacts:
+    - "dist/*.whl"
+    - "dist/*.tar.gz"
+
+logging:
+  level: INFO
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"

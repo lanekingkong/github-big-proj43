@@ -1,0 +1,102 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codeforge"
+version = "0.1.0"
+description = "AI-powered software engineering platform: bridge the gap between AI code generation and production-ready delivery"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "lanekingkong", email = "lanekingkong@github.com"},
+]
+keywords = [
+    "ai", "agent", "code-generation", "software-engineering",
+    "knowledge-graph", "token-compression", "devops", "mcp",
+    "skills", "orchestration", "code-quality"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "typer>=0.9.0",
+    "rich>=13.0",
+    "networkx>=3.0",
+    "sqlalchemy>=2.0",
+    "pyyaml>=6.0",
+    "httpx>=0.25",
+    "aiofiles>=23.0",
+    "watchfiles>=0.20",
+    "jinja2>=3.1",
+    "gitpython>=3.1",
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+mcp = [
+    "mcp>=1.0",
+]
+viz = [
+    "fastapi>=0.104",
+    "uvicorn>=0.24",
+    "websockets>=12.0",
+]
+ml = [
+    "torch>=2.0",
+    "transformers>=4.30",
+    "sentence-transformers>=2.2",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.21",
+    "pytest-cov>=4.0",
+    "hypothesis>=6.80",
+    "black>=23.0",
+    "ruff>=0.1",
+    "mypy>=1.5",
+    "pre-commit>=3.4",
+]
+all = [
+    "codeforge[mcp,viz,ml,dev]",
+]
+
+[project.scripts]
+codeforge = "codeforge.cli.main:app"
+
+[project.urls]
+Homepage = "https://github.com/lanekingkong/codeforge"
+Documentation = "https://github.com/lanekingkong/codeforge/blob/main/README.md"
+Repository = "https://github.com/lanekingkong/codeforge.git"
+Issues = "https://github.com/lanekingkong/codeforge/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["codeforge", "tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-v --tb=short --strict-markers"
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
